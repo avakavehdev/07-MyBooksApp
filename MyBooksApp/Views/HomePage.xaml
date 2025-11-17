@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MyBooksApp.Converter"
+             x:Class="MyBooksApp.Views.HomePage"
+             Title="HomePage">
+    <ContentPage.Resources>
+        <local:ByteArrayToImageConverter x:Key="xxx" />
+    </ContentPage.Resources>
+
+    <VerticalStackLayout Padding="10">
+        <!-- Header -->
+        <Grid ColumnDefinitions="Auto,*"  Margin="0,0,0,10">
+            <Label Text="Recent Books"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center" />
+            <Label Text="View All"
+                   Grid.Column="1"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="End"
+                   VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped_ViewAllBooks"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
+
+        <!-- CollectionView -->
+        <CollectionView ItemsSource="{Binding RecentBooks}"
+                        ItemsLayout="HorizontalList"
+                        HeightRequest="280"
+                        x:Name="BookCollection"
+                        SelectionChanged="BookCollection_SelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid WidthRequest="120" Margin="5">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" CommandParameter="{Binding .}" />
+                        </Grid.GestureRecognizers>
+
+                        <VerticalStackLayout>
+                            <Frame CornerRadius="12"
+                                   HasShadow="False"
+                                   Padding="0"
+                                   WidthRequest="105"
+                                   HeightRequest="160">
+                                <Image
+                                    WidthRequest="105"
+                                    HeightRequest="160"
+                                    Aspect="AspectFill">
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" CommandParameter="{Binding .}" />
+                                    </Image.GestureRecognizers>
+                                    <Image.Clip>
+                                        <RectangleGeometry Rect="0,0,105,160"  />
+                                    </Image.Clip>
+                                    <Image.Source>
+                                        <Binding Path="Image" Converter="{StaticResource xxx}" />
+                                    </Image.Source>
+                                </Image>
+                            </Frame>
+
+                            <VerticalStackLayout Padding="10" Margin="0,-5,0,0">
+                                <Label Text="{Binding Title}" FontSize="14" />
+                                <Label Text="{Binding Author.Name}" FontSize="12" TextColor="Gray" />
+                                <Label Text="{Binding Category.Name}" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid ColumnDefinitions="Auto,*"  Margin="0,0,0,10">
+            <Label Text="Top Authors"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   VerticalOptions="Center" />
+            <Label Text="View All"
+                   Grid.Column="1"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="End"
+                   VerticalOptions="Center">
+            </Label>
+        </Grid>
+
+        <CollectionView ItemsSource="{Binding Authors}"
+                        ItemsLayout="HorizontalList"
+                        HeightRequest="280"
+                        x:Name="AuthorCollection"
+                        SelectionChanged="AuthorCollection_SelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid WidthRequest="120" Margin="5">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped" CommandParameter="{Binding .}" />
+                        </Grid.GestureRecognizers>
+                        <VerticalStackLayout>
+                            <Frame CornerRadius="12"
+                                   HasShadow="False"
+                                   Padding="0"
+                                   WidthRequest="105"
+                                   HeightRequest="160">
+                                <Image
+                                    WidthRequest="105"
+                                    HeightRequest="160"
+                                    Aspect="AspectFill">
+                                    <Image.Clip>
+                                        <RectangleGeometry Rect="0,0,105,160"  />
+                                    </Image.Clip>
+                                    <Image.Source>
+                                        <Binding Path="Image" Converter="{StaticResource xxx}" />
+                                    </Image.Source>
+                                </Image>
+                            </Frame>
+
+                            <VerticalStackLayout Padding="10" Margin="0,-5,0,0">
+                                <Label Text="{Binding Name}" FontSize="14" />
+                                <Label Text="{Binding Country}" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <IndicatorView x:Name="carouselIndicator"
+                       IndicatorColor="LightGray"
+                       SelectedIndicatorColor="Black"
+                       HorizontalOptions="Center"
+                       Margin="0,10" />
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyBooksApp.Views.AuthorManagement.AddAuthorPage"
+             Title="Add Author">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Add a New Author"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Entry x:Name="entryName"
+                   Placeholder="Full Name"
+                   ReturnType="Next"
+                   Completed="entryName_Completed" />
+
+            <Entry x:Name="entryCountry"
+                   Placeholder="Country"
+                   ReturnType="Next"
+                   Completed="entryCountry_Completed" />
+
+            <DatePicker x:Name="datePickerDOB"
+                        MinimumDate="1900-01-01"
+                        MaximumDate="3000-01-01"
+                        Format="D" />
+
+            <Editor x:Name="editorBio"
+                    Placeholder="Biography"
+                    AutoSize="TextChanges"
+                    HeightRequest="100" />
+
+            <Image x:Name="imagePreview" Aspect="AspectFill"/>
+
+            <Button Text="Choose Image"
+                    x:Name="btnChooseImage"
+                    Clicked="btnChooseImage_Clicked"
+                    BackgroundColor="#6C63FF"
+                    TextColor="White"
+                    CornerRadius="8" />
+
+            <Button Text="Save Author"
+                    Clicked="btnSaveAuthor_Clicked"
+                    BackgroundColor="Green"
+                    TextColor="White"
+                    CornerRadius="8" />
+
+            <Button Text="Cancel"
+                    x:Name="btnCancel"
+                    Clicked="btnCancel_Clicked"
+                    BackgroundColor="#CCCCCC"
+                    TextColor="Black"
+                    CornerRadius="8" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

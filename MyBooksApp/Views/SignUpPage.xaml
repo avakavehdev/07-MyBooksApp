@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyBooksApp.Views.SignUpPage"
+             Title="SignUpPagePage">
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
+
+            <!-- Top Illustration -->
+            <Image Source="signup_illustration_transparent.png"
+                   HeightRequest="220"
+                   HorizontalOptions="Center" />
+
+            <!-- Title -->
+            <Label Text="Create Account"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Subtitle -->
+            <Label Text="Sign up to get started"
+                   FontSize="16"
+                   TextColor="Gray"
+                   HorizontalOptions="Center" />
+
+            <!-- Input Fields -->
+            <Entry Placeholder="Full Name" x:Name="txtFullName" ReturnType="Next"/>
+            <Entry Placeholder="Email" Keyboard="Email" x:Name="txtEmail" Completed="txtEmail_Completed" ReturnType="Next"/>
+
+            <Label x:Name="lblEmailValidation"
+                   TextColor="Red"
+                   FontSize="12"
+                   IsVisible="False" />
+
+            <Entry Placeholder="Password" IsPassword="True" x:Name="txtPassword" ReturnType="Next"  TextChanged="entryPassword_TextChanged"/>
+            <Entry Placeholder="Confirm Password" IsPassword="True" x:Name="txtConfirm" ReturnType="Next"/>
+
+            <Label x:Name="lblPasswordStrength"
+                   FontSize="12"
+                   IsVisible="False" />
+
+            <!-- Sign Up Button -->
+            <Button Text="Sign Up"
+                    BackgroundColor="#5A3FD4"
+                    x:Name="btnSignUp"
+                    Clicked="btnSignUp_Clicked"
+                    TextColor="White"
+                    CornerRadius="20"
+                    HeightRequest="50"
+                    FontSize="16" />
+
+            <HorizontalStackLayout HorizontalOptions="Center">
+                <Label Text="Already have an account?" FontSize="14" />
+                <Label Text="Login"
+                       FontSize="14"
+                       TextColor="#5A3FD4"
+                       FontAttributes="Bold"
+                       x:Name="loginLink">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnLoginTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+            <!-- Social Icons -->
+            <Label Text="Sign up using"
+                   FontSize="14"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,0"/>
+
+            <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                <Image Source="facebook_icon.png" HeightRequest="40" WidthRequest="40"/>
+                <Image Source="google_icon.png" HeightRequest="40" WidthRequest="40"/>
+                <Image Source="linkedin_icon.png" HeightRequest="40" WidthRequest="40"/>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

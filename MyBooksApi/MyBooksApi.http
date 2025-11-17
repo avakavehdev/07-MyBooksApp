@@ -1,0 +1,6 @@
+@MyBooksApi_HostAddress = http://localhost:5045
+
+GET {{MyBooksApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

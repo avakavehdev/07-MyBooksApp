@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyBooksApp.Views.LibraryPage"
+             Title="LibraryPage">
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <!-- Add Button -->
+        <Button Text="Add Book"
+                Clicked="OnAddBookClicked"
+                BackgroundColor="#5A3FD4"
+                TextColor="White"
+                CornerRadius="10" />
+
+        <!-- Book List -->
+        <CollectionView ItemsSource="{Binding Books}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="5" HasShadow="True" CornerRadius="10">
+                        <Grid ColumnDefinitions="*,Auto,Auto" VerticalOptions="Center">
+                            <!-- Book info -->
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Title}" FontAttributes="Bold" />
+                                <Label Text="{Binding Author.Name}" FontSize="12" TextColor="Gray"/>
+                            </VerticalStackLayout>
+
+                            <!-- Edit -->
+                            <ImageButton Source="edit.png"
+                                         Grid.Column="1"
+                                         Clicked="OnEditBookClicked"
+                                         CommandParameter="{Binding .}"
+                                         HeightRequest="24" WidthRequest="24"
+                                         Margin="10,0" />
+
+                            <!-- Delete -->
+                            <ImageButton Source="delete.png"
+                                         Grid.Column="2"
+                                         Clicked="OnDeleteBookClicked"
+                                         CommandParameter="{Binding .}"
+                                         HeightRequest="24" WidthRequest="24"
+                                         Margin="10,0" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

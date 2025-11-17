@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MyBooksApp.Views.BooksManagement.Add_EditBook"
+
+             Title="AddBook">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Add a New Book"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Book Title"
+                   TextColor="Gray"
+                   HorizontalOptions="Start"/>
+
+            <!-- Book Title -->
+            <Entry x:Name="entryTitle"
+                   Placeholder="Book Title"
+                   Margin="0,-10,0,0"/>
+
+
+            <Label Text="Author"
+                   HorizontalOptions="Start"
+                   TextColor="Gray"/>
+
+            <!-- Author Picker and Add Button -->
+            <Grid  Margin="0,-10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Picker x:Name="authorPicker"
+                        Title="Choose Author"
+                        ItemDisplayBinding="{Binding Name}"
+                        Grid.Column="0" />
+
+                <Button Text="+"
+                        x:Name="btnAddAuthor"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        BackgroundColor="#6C63FF"
+                        TextColor="White"
+                        Clicked="btnAddAuthor_Clicked"
+                        FontAttributes="Bold"
+                        CornerRadius="4"
+                        Grid.Column="1" />
+            </Grid>
+
+            <Label Text="Category "
+                   HorizontalOptions="Start"
+                   TextColor="Gray"/>
+
+            <!-- Category Picker and Add Button -->
+            <Grid  Margin="0,-10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Picker x:Name="categoryPicker"
+                        Title="Choose Category"
+                        ItemDisplayBinding="{Binding Name}"
+                        Grid.Column="0" />
+
+                <Button Text="+"
+                        x:Name="btnAddCategory"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        BackgroundColor="#6C63FF"
+                        TextColor="White"
+                        Clicked="btnAddCategory_Clicked"
+                        FontAttributes="Bold"
+                        CornerRadius="4"
+                        Grid.Column="1" />
+            </Grid>
+
+            <Label Text="Total Page "
+                   HorizontalOptions="Start"
+                   TextColor="Gray"/>
+
+            <!-- Total Pages -->
+            <Entry x:Name="entryTotalPages"
+                   Placeholder="Total Pages"
+                   Keyboard="Numeric"
+                   Margin="0,-10,0,0"/>
+
+            <Label Text="Last Opened Page "
+                   HorizontalOptions="Start"
+                   TextColor="Gray"/>
+
+            <!-- Total Pages -->
+            <Entry x:Name="entryLastOpenedPage"
+                   Placeholder="Total Pages"
+                   Keyboard="Numeric"
+                   Margin="0,-10,0,0"/>
+
+            <!-- Book Cover Preview -->
+            <Image x:Name="imagePreview"
+                   IsVisible="False"
+                   Aspect="AspectFill"
+                   HeightRequest="150"
+                   WidthRequest="150"
+                   HorizontalOptions="Center" />
+
+            <!-- Choose Cover Image -->
+            <Button Text="Choose Cover Image"
+                    Clicked="OnPickImageClicked"
+                    BackgroundColor="#6C63FF"
+                    TextColor="White"
+                    CornerRadius="8" />
+
+            <!-- Choose PDF -->
+            <Button Text="Choose PDF"
+                    Clicked="btnChoosePDF_Clicked"
+                    BackgroundColor="#6C63FF"
+                    TextColor="White"
+                    CornerRadius="8" />
+
+            <!-- Save and Cancel Buttons -->
+            <Button Text="Save Book"
+                    Clicked="OnSaveClicked"
+                    BackgroundColor="Green"
+                    TextColor="White"
+                    CornerRadius="8" />
+
+            <Button Text="Cancel"
+                    Clicked="OnCancelClicked"
+                    BackgroundColor="#CCCCCC"
+                    TextColor="Black"
+                    CornerRadius="8" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
