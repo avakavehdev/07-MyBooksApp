@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace MyBooksData
 {
-    //--GIT--
+    //--GIT---
     public static class HttpClientHelper
     {
         private static string _url = "http://192.168.2.31:8085/";  //Server Adress
