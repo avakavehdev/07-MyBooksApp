@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace MyBooksData.Models
+﻿namespace MyBooksData.Models
 {
     public class UserProgress
     {
@@ -12,7 +6,6 @@ namespace MyBooksData.Models
         public DateTime Date { get; set; } = DateTime.Today;
         public Guid UserId { get; set; }     // FK to User
         public User User { get; set; }
-
         public bool IsReadToday { get; set; } = false;
         public int XP { get; set; } = 0;
         public int Streak { get; set; } = 0;

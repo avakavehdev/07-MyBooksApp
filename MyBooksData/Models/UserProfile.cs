@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace MyBooksData.Models
+﻿namespace MyBooksData.Models
 {
     public class UserProfile
     {
@@ -18,5 +12,4 @@ namespace MyBooksData.Models
         public int StreakFreezesAvailable { get; set; } = 1;
         public bool IsStreakFrozenToday { get; set; } = false;
     }
-
 }

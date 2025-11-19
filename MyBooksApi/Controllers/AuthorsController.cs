@@ -22,7 +22,7 @@ namespace MyBooksApi.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveAuthors([FromBody] Author author_)
+        public async Task<IActionResult> SaveAuthor([FromBody] Author author_)
         {
             await authorRepository.SaveAuthorAsync(author_);
             return Ok();

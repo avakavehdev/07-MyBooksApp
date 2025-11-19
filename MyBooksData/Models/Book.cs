@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Text;
 using System.Text.Json.Serialization;
-using System.Threading.Tasks;
 
 namespace MyBooksData.Models
 {
@@ -30,7 +24,6 @@ namespace MyBooksData.Models
         }
 
         private int lastOpenedPage;
-
         public int LastOpenedPage
         {
             get { return lastOpenedPage; }
@@ -45,7 +38,6 @@ namespace MyBooksData.Models
         }
 
         private string pdfPath;
-
         public string PDFPath
         {
             get { return pdfPath; }
