@@ -44,7 +44,7 @@ namespace MyBooksData.Models
             set { pdfPath = value; OnPropertyChanged(); }
         }
 
-        public Guid? UserId { get; set; }     // FK to User
+        public Guid? UserId { get; set; } // FK to User--> Harja ye FK hast, agar un FK satresh hazf she dar jadval e asli, dar in class ham hazf mishe kolan. (abshari-Cascade be ham vaslan)
         public User? User { get; set; }
 
         [ForeignKey(nameof(AuthorID))]
