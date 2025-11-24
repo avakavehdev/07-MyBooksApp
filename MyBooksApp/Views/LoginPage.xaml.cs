@@ -1,7 +1,6 @@
 using MyBooksData;
 using MyBooksData.Models;
 using Newtonsoft.Json;
-using System.Threading.Tasks;
 
 namespace MyBooksApp.Views;
 
@@ -20,11 +19,10 @@ public partial class LoginPage : ContentPage
             return;
         }
 
-        //User? user = await App.UserRepository.Login(txtentryEmail.Text, txtentryPassword.Text);
-        HttpResponseMessage userResult = await HttpClientHelper.GetAsync("Users", "GetUser", txtentryEmail.Text, txtentryPassword.Text);
+        //User? user = await App.UserRepository.Login(txtentryEmail.Text, txtentryPassword.Text); // Ghablan az Repository un user ro peyda mikardim. 
+        HttpResponseMessage userResult = await HttpClientHelper.GetAsync("Users", "GetUser", txtentryEmail.Text, txtentryPassword.Text);  // Alan az server (Api)
         string recievedJsonFromApi = await userResult.Content.ReadAsStringAsync();
         User? user = JsonConvert.DeserializeObject<User?>(recievedJsonFromApi);
-
 
         if (user == null)
         {

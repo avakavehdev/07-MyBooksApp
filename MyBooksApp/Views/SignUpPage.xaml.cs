@@ -50,6 +50,7 @@ public partial class SignUpPage : ContentPage
 
         try
         {
+            //await App.UserRepository.SaveUserAsync(newUser);
             HttpResponseMessage res = await HttpClientHelper.SaveAsync("Users", "SaveUser", newUser);
 
             await DisplayAlert("Success", "Account created successfully!", "OK");
